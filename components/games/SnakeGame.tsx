@@ -190,7 +190,7 @@ export function SnakeGame() {
             {status === "over" && <p className="mb-3 text-2xl font-bold text-white">Game Over</p>}
             <button
               onClick={start}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-medium text-white shadow-lg transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:hover:bg-blue-600"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-medium text-white shadow-lg transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:text-slate-950 dark:hover:bg-blue-300"
             >
               {status === "over" ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               {status === "over" ? "Play again" : "Start"}

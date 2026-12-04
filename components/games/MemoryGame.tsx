@@ -137,7 +137,7 @@ export function MemoryGame() {
             </p>
             <button
               onClick={reset}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-medium text-white shadow-lg transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:hover:bg-blue-600"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-medium text-white shadow-lg transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:text-slate-950 dark:hover:bg-blue-300"
             >
               <RotateCcw className="h-4 w-4" />
               Play again

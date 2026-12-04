@@ -399,7 +399,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   onClick={handleDownload}
                   disabled={!frameReady || downloading}
                   aria-busy={downloading}
-                  className="inline-flex items-center space-x-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:hover:bg-blue-600 disabled:cursor-wait disabled:opacity-60 sm:px-4"
+                  className="inline-flex items-center space-x-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:text-slate-950 dark:hover:bg-blue-300 disabled:cursor-wait disabled:opacity-60 sm:px-4"
                   aria-label="Download Resume as PDF"
                 >
                   {downloading ? (

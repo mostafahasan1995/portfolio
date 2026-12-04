@@ -115,7 +115,7 @@ export function Hero() {
               <Magnetic>
                 <button
                   onClick={() => setIsResumeOpen(true)}
-                  className="group relative inline-flex items-center space-x-2 overflow-hidden rounded-lg bg-primary px-6 py-3 font-medium text-white shadow-lg shadow-primary/30 transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:bg-primary-dark dark:shadow-primary-dark/30 dark:hover:bg-blue-600"
+                  className="group relative inline-flex items-center space-x-2 overflow-hidden rounded-lg bg-primary px-6 py-3 font-medium text-white shadow-lg shadow-primary/30 transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:bg-primary-dark dark:text-slate-950 dark:shadow-primary-dark/30 dark:hover:bg-blue-300"
                   aria-label="View Resume"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
