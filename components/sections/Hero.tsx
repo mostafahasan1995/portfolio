@@ -65,10 +65,11 @@ export function Hero() {
         animate="show"
         className="relative z-10 mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8"
       >
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+        {/* Two columns only from xl: below that the four CTA buttons would not fit on one row */}
+        <div className="grid items-center gap-10 xl:grid-cols-[1.3fr_1fr] xl:gap-12">
           {/* Left — intro text */}
-          <div className="text-center lg:text-left">
-            <motion.div variants={item} className="mb-6 flex justify-center lg:justify-start">
+          <div className="text-center xl:text-left">
+            <motion.div variants={item} className="mb-6 flex justify-center xl:justify-start">
               <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium text-gray-700 shadow-sm dark:text-gray-200">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
@@ -87,7 +88,7 @@ export function Hero() {
 
             <motion.h2
               variants={item}
-              className="mb-4 flex flex-wrap items-center justify-center gap-x-3 text-xl font-semibold text-gray-800 dark:text-gray-100 sm:text-2xl md:text-3xl lg:justify-start"
+              className="mb-4 flex flex-wrap items-center justify-center gap-x-3 text-xl font-semibold text-gray-800 dark:text-gray-100 sm:text-2xl md:text-3xl xl:justify-start"
             >
               <span className="text-gray-500 dark:text-gray-400">I build</span>
               <RotatingText words={roles} />
@@ -95,7 +96,7 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="mb-6 flex items-center justify-center space-x-2 text-gray-700 dark:text-gray-300 lg:justify-start"
+              className="mb-6 flex items-center justify-center space-x-2 text-gray-700 dark:text-gray-300 xl:justify-start"
             >
               <MapPin className="h-5 w-5 text-primary dark:text-primary-dark" />
               <span className="text-lg">{personal.location}</span>
@@ -103,7 +104,7 @@ export function Hero() {
 
             <motion.p
               variants={item}
-              className="mx-auto mb-8 max-w-xl text-base text-gray-600 dark:text-gray-400 sm:text-lg lg:mx-0"
+              className="mx-auto mb-8 max-w-xl text-base text-gray-600 dark:text-gray-400 sm:text-lg xl:mx-0"
             >
               Senior Software Engineer &amp; Team Lead crafting scalable enterprise
               solutions with modern technologies.
@@ -111,7 +112,7 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:justify-start"
+              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:flex-nowrap xl:justify-start xl:gap-3"
             >
               <Magnetic>
                 <button
@@ -164,10 +165,10 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right — animated tech orbit (large screens only) */}
+          {/* Right — animated tech orbit (xl screens only) */}
           <motion.div
             variants={item}
-            className="hidden items-center justify-center lg:flex"
+            className="hidden items-center justify-center xl:flex"
           >
             <HeroVisual />
           </motion.div>
