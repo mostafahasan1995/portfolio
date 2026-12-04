@@ -32,7 +32,7 @@ export function Experience() {
           <div className="space-y-10 md:space-y-14">
             {experiences.map((exp, index) => {
               const isRight = index % 2 === 0;
-              const isCurrent = index === 0;
+              const isCurrent = exp.endDate === "Present";
               return (
                 <div
                   key={index}

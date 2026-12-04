@@ -1,3 +1,5 @@
+import { getDuration } from "@/lib/experience";
+
 export interface Experience {
   company: string;
   position: string;
@@ -11,12 +13,35 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    company: "Self-Employed",
+    position: "Freelance Software Engineer",
+    location: "Remote",
+    startDate: "September 2026",
+    endDate: "Present",
+    /** Computed live from the start date so it never goes stale. */
+    get duration() {
+      return getDuration(this.startDate, this.endDate);
+    },
+    description: "Designing, building and shipping complete products for my own clients, from desktop systems to multi-tenant SaaS and real-time web platforms",
+    achievements: [
+      "Built TitanFit, a .NET 10 gym management system: ASP.NET Core API as a Windows service on PostgreSQL, with WPF apps for reception, cafeteria and administration",
+      "Made TitanFit stations offline-first on encrypted SQLite with change-feed sync, and added QR/barcode camera check-in, dual USD/SYP pricing at a daily rate, and HR, attendance and payroll",
+      "Shipped TitanFit as Windows installers through a GitHub Actions pipeline running 900+ automated tests",
+      "Built a multi-tenant platform for online stores where each store gets its own Telegram bot, with staff review in Telegram groups, an admin console and a Telegram mini app (NestJS, Prisma, PostgreSQL, React, Docker)",
+      "Delivered client platforms: a Saudi stays and experiences booking platform (Next.js monorepo + NestJS), a Syrian real-estate marketplace (Next.js website + React admin), and live camel and horse auctions with real-time bidding (NestJS, Socket.IO, Redis)",
+      "Own the full delivery loop: requirements, architecture, CI/CD, Playwright end-to-end tests, deployment and production support",
+    ],
+  },
+  {
     company: "L-One Systems GmbH",
     position: "Senior Full Stack JS Developer",
     location: "Remote",
     startDate: "April 2026",
     endDate: "Present",
-    duration: "3 months",
+    /** Computed live from the start date so it never goes stale. */
+    get duration() {
+      return getDuration(this.startDate, this.endDate);
+    },
     description: "Architecting production-grade, multi-tenant applications with Angular (TypeScript) and NestJS, backed by PostgreSQL and Prisma ORM",
     achievements: [
       "Architect and deliver production-grade, multi-tenant applications using Angular (TypeScript) and NestJS",

@@ -10,7 +10,7 @@ export const personal = {
   },
   linkedin: "https://www.linkedin.com/in/mostafa-hasan-972aa93b4",
   github: "https://github.com/mostafahasan1995",
-  portfolio: "https://portfolio-six-me.vercel.app/",
+  portfolio: "https://mostafa-ali-hasan.vercel.app/",
   /** Computed live so the years-of-experience figure never goes stale. */
   get summary() {
     return getProfessionalSummary();

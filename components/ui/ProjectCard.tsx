@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Project } from "@/data/projects";
 import {
   ExternalLink,
@@ -12,6 +13,11 @@ import {
   Plane,
   Navigation,
   LayoutDashboard,
+  Monitor,
+  Bot,
+  CalendarCheck,
+  KeyRound,
+  Gavel,
   type LucideIcon,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -35,6 +41,11 @@ const CATEGORY: Record<
   travel: { icon: Plane, label: "Travel Tech" },
   geo: { icon: Navigation, label: "Real-Time" },
   erp: { icon: LayoutDashboard, label: "ERP" },
+  desktop: { icon: Monitor, label: "Desktop & Server" },
+  saas: { icon: Bot, label: "SaaS & Bots" },
+  booking: { icon: CalendarCheck, label: "Booking Platform" },
+  realestate: { icon: KeyRound, label: "Real Estate" },
+  auction: { icon: Gavel, label: "Real-Time Auctions" },
 };
 
 const ACCENT: Record<NonNullable<Project["accent"]>, string> = {
@@ -46,12 +57,24 @@ const ACCENT: Record<NonNullable<Project["accent"]>, string> = {
   blue: "from-blue-500 to-indigo-600",
   sky: "from-sky-500 to-cyan-600",
   rose: "from-rose-500 to-pink-600",
+  teal: "from-teal-500 to-cyan-700",
+  orange: "from-orange-500 to-amber-700",
 };
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const category = CATEGORY[project.category ?? "web"];
   const gradient = ACCENT[project.accent ?? "blue"];
   const Icon = category.icon;
+  // Falls back to the generated cover if the screenshot is missing or fails to load.
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const showImage = Boolean(project.image) && !imageFailed;
+
+  // An error that happened before hydration never reaches onError, so check once on mount.
+  useEffect(() => {
+    const img = imageRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setImageFailed(true);
+  }, []);
 
   return (
     <motion.div
@@ -64,7 +87,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     >
       <TiltCard className="glow-border group relative flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-md transition-shadow duration-300 hover:shadow-2xl dark:bg-slate-900">
         {/* Cover */}
-        <div className="relative h-40 w-full overflow-hidden">
+        <div className="relative h-48 w-full overflow-hidden">
           {/* Generated gradient art (also the fallback if an image fails) */}
           <div
             className={`absolute inset-0 bg-gradient-to-br ${gradient} transition-transform duration-500 group-hover:scale-105`}
@@ -80,18 +103,21 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
 
           {/* Optional real screenshot on top of the gradient */}
-          {project.image && (
+          {showImage && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
+              ref={imageRef}
               src={project.image}
-              alt={`${project.name} preview`}
+              alt={project.name}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              decoding="async"
+              onError={() => setImageFailed(true)}
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
           )}
 
-          {/* Center icon badge (hidden when a real image is provided) */}
-          {!project.image && (
+          {/* Center icon badge (hidden when a real image is shown) */}
+          {!showImage && (
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 shadow-lg ring-1 ring-white/40 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
                 <Icon className="h-8 w-8 text-white" />
