@@ -10,12 +10,13 @@ import { Magnetic } from "@/components/animations/Magnetic";
 import { Marquee } from "@/components/animations/Marquee";
 import { HeroVisual } from "./HeroVisual";
 
+// Each phrase completes the sentence "I build …".
 const roles = [
-  "Full-Stack Engineering",
+  "Full-Stack Web Apps",
   "Scalable Microservices",
-  "Go & Node.js",
+  "Go & Node.js Backends",
   "Blockchain Platforms",
-  "Team Leadership",
+  "High-Performing Teams",
 ];
 
 const techStack = [
