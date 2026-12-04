@@ -19,7 +19,10 @@ import {
   SiSolidity,
 } from "react-icons/si";
 
-type Ico = { Icon: ComponentType<{ className?: string }>; color: string };
+type Ico = {
+  Icon: ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+  color: string;
+};
 
 const RINGS: { r: number; dur: number; icons: Ico[] }[] = [
   {
@@ -58,7 +61,7 @@ const RINGS: { r: number; dur: number; icons: Ico[] }[] = [
 
 export function HeroVisual() {
   return (
-    <div className="relative h-[420px] w-[420px] max-w-full">
+    <div className="relative h-[420px] w-[420px] max-w-full" aria-hidden="true">
       {/* central glow */}
       <div className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-blue-500/40 to-violet-600/40 blur-3xl" />
 
@@ -98,7 +101,7 @@ export function HeroVisual() {
                   className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/40 bg-white/80 shadow-md backdrop-blur-sm animate-spin dark:border-white/10 dark:bg-slate-800/80"
                   style={{ animationDuration: `${ring.dur}s`, animationDirection: "reverse" }}
                 >
-                  <Icon className={`h-5 w-5 ${ic.color}`} />
+                  <Icon className={`h-5 w-5 ${ic.color}`} aria-hidden="true" />
                 </span>
               </span>
             );
@@ -108,7 +111,7 @@ export function HeroVisual() {
 
       {/* center node */}
       <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-500 to-violet-600 text-white shadow-2xl shadow-blue-500/30">
-        <Terminal className="h-10 w-10" />
+        <Terminal className="h-10 w-10" aria-hidden="true" />
       </div>
     </div>
   );

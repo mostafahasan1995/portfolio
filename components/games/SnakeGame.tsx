@@ -201,11 +201,11 @@ export function SnakeGame() {
 
       <div className="mt-5 grid w-40 grid-cols-3 gap-2 sm:hidden">
         <span />
-        <ControlBtn onClick={() => setDirection(DIRS.up)}><ArrowUp className="h-5 w-5" /></ControlBtn>
+        <ControlBtn label="Move up" onClick={() => setDirection(DIRS.up)}><ArrowUp className="h-5 w-5" aria-hidden="true" /></ControlBtn>
         <span />
-        <ControlBtn onClick={() => setDirection(DIRS.left)}><ArrowLeft className="h-5 w-5" /></ControlBtn>
-        <ControlBtn onClick={() => setDirection(DIRS.down)}><ArrowDown className="h-5 w-5" /></ControlBtn>
-        <ControlBtn onClick={() => setDirection(DIRS.right)}><ArrowRight className="h-5 w-5" /></ControlBtn>
+        <ControlBtn label="Move left" onClick={() => setDirection(DIRS.left)}><ArrowLeft className="h-5 w-5" aria-hidden="true" /></ControlBtn>
+        <ControlBtn label="Move down" onClick={() => setDirection(DIRS.down)}><ArrowDown className="h-5 w-5" aria-hidden="true" /></ControlBtn>
+        <ControlBtn label="Move right" onClick={() => setDirection(DIRS.right)}><ArrowRight className="h-5 w-5" aria-hidden="true" /></ControlBtn>
       </div>
 
       <p className="mt-4 hidden text-center text-xs text-gray-500 dark:text-gray-400 sm:block">
@@ -215,10 +215,20 @@ export function SnakeGame() {
   );
 }
 
-function ControlBtn({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
+function ControlBtn({
+  children,
+  label,
+  onClick,
+}: {
+  children: React.ReactNode;
+  label: string;
+  onClick: () => void;
+}) {
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-label={label}
       className="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-100 text-gray-700 active:scale-95 dark:bg-slate-800 dark:text-gray-200"
     >
       {children}
