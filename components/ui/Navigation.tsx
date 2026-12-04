@@ -76,7 +76,7 @@ export function Navigation() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-6">
             {navItems.map((item) => {
               const isActive = isItemActive(item);
               const isArcade = item.id === null;
@@ -106,7 +106,7 @@ export function Navigation() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-2">
+          <div className="lg:hidden flex items-center space-x-2">
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -124,7 +124,7 @@ export function Navigation() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden mt-2 py-4 px-2 space-y-2 rounded-xl bg-white/95 backdrop-blur-md shadow-lg dark:bg-slate-900/95"
+            className="lg:hidden mt-2 py-4 px-2 space-y-2 rounded-xl bg-white/95 backdrop-blur-md shadow-lg dark:bg-slate-900/95"
           >
             {navItems.map((item) => {
               const isActive = isItemActive(item);
