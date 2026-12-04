@@ -99,16 +99,13 @@ export function MatrixTheme() {
       cols = Math.floor(canvas.width / fontSize);
       drops = Array(cols).fill(0).map(() => Math.random() * -50);
     };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setup();
-    window.addEventListener("resize", setup);
 
     const isDark = () => document.documentElement.classList.contains("dark");
     let raf = 0;
     let last = 0;
-    const step = (t: number) => {
-      raf = requestAnimationFrame(step);
-      if (t - last < 55) return;
-      last = t;
+    const draw = () => {
       ctx.fillStyle = isDark() ? "rgba(2,6,20,0.10)" : "rgba(248,250,252,0.14)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.font = `${fontSize}px monospace`;
@@ -119,10 +116,26 @@ export function MatrixTheme() {
         drops[i]++;
       }
     };
-    raf = requestAnimationFrame(step);
+    const step = (t: number) => {
+      raf = requestAnimationFrame(step);
+      if (t - last < 55) return;
+      last = t;
+      draw();
+    };
+    // Reduced motion: paint one still frame of "rain" instead of animating.
+    const paintStill = () => {
+      for (let n = 0; n < 60; n++) draw();
+    };
+    const onResize = () => {
+      setup();
+      if (reduceMotion) paintStill();
+    };
+    window.addEventListener("resize", onResize);
+    if (reduceMotion) paintStill();
+    else raf = requestAnimationFrame(step);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", setup);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
   return <canvas ref={ref} className="absolute inset-0 h-full w-full bg-slate-50 dark:bg-[#020614]" />;

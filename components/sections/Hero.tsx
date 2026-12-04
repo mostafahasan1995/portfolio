@@ -10,12 +10,13 @@ import { Magnetic } from "@/components/animations/Magnetic";
 import { Marquee } from "@/components/animations/Marquee";
 import { HeroVisual } from "./HeroVisual";
 
+// Each phrase completes the sentence "I build …".
 const roles = [
-  "Full-Stack Engineering",
+  "Full-Stack Web Apps",
   "Scalable Microservices",
-  "Go & Node.js",
+  "Go & Node.js Backends",
   "Blockchain Platforms",
-  "Team Leadership",
+  "High-Performing Teams",
 ];
 
 const techStack = [
@@ -40,12 +41,12 @@ const container: Variants = {
   show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
 };
 
+// Transform-only entrance: the hero stays fully opaque in the server HTML so
+// the heading and intro paint immediately (good LCP), then glides into place.
 const item: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+  hidden: { y: 16 },
   show: {
-    opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   },
 };
@@ -64,10 +65,11 @@ export function Hero() {
         animate="show"
         className="relative z-10 mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8"
       >
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+        {/* Two columns only from xl: below that the four CTA buttons would not fit on one row */}
+        <div className="grid items-center gap-10 xl:grid-cols-[1.3fr_1fr] xl:gap-12">
           {/* Left — intro text */}
-          <div className="text-center lg:text-left">
-            <motion.div variants={item} className="mb-6 flex justify-center lg:justify-start">
+          <div className="text-center xl:text-left">
+            <motion.div variants={item} className="mb-6 flex justify-center xl:justify-start">
               <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium text-gray-700 shadow-sm dark:text-gray-200">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
@@ -86,7 +88,7 @@ export function Hero() {
 
             <motion.h2
               variants={item}
-              className="mb-4 flex flex-wrap items-center justify-center gap-x-3 text-xl font-semibold text-gray-800 dark:text-gray-100 sm:text-2xl md:text-3xl lg:justify-start"
+              className="mb-4 flex flex-wrap items-center justify-center gap-x-3 text-xl font-semibold text-gray-800 dark:text-gray-100 sm:text-2xl md:text-3xl xl:justify-start"
             >
               <span className="text-gray-500 dark:text-gray-400">I build</span>
               <RotatingText words={roles} />
@@ -94,7 +96,7 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="mb-6 flex items-center justify-center space-x-2 text-gray-700 dark:text-gray-300 lg:justify-start"
+              className="mb-6 flex items-center justify-center space-x-2 text-gray-700 dark:text-gray-300 xl:justify-start"
             >
               <MapPin className="h-5 w-5 text-primary dark:text-primary-dark" />
               <span className="text-lg">{personal.location}</span>
@@ -102,7 +104,7 @@ export function Hero() {
 
             <motion.p
               variants={item}
-              className="mx-auto mb-8 max-w-xl text-base text-gray-600 dark:text-gray-400 sm:text-lg lg:mx-0"
+              className="mx-auto mb-8 max-w-xl text-base text-gray-600 dark:text-gray-400 sm:text-lg xl:mx-0"
             >
               Senior Software Engineer &amp; Team Lead crafting scalable enterprise
               solutions with modern technologies.
@@ -110,12 +112,12 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:justify-start"
+              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:flex-nowrap xl:justify-start xl:gap-3"
             >
               <Magnetic>
                 <button
                   onClick={() => setIsResumeOpen(true)}
-                  className="group relative inline-flex items-center space-x-2 overflow-hidden rounded-lg bg-primary px-6 py-3 font-medium text-white shadow-lg shadow-primary/30 transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:bg-primary-dark dark:shadow-primary-dark/30 dark:hover:bg-blue-600"
+                  className="group relative inline-flex items-center space-x-2 overflow-hidden rounded-lg bg-primary px-6 py-3 font-medium text-white shadow-lg shadow-primary/30 transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:bg-primary-dark dark:text-slate-950 dark:shadow-primary-dark/30 dark:hover:bg-blue-300"
                   aria-label="View Resume"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -163,10 +165,10 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right — animated tech orbit (large screens only) */}
+          {/* Right — animated tech orbit (xl screens only) */}
           <motion.div
             variants={item}
-            className="hidden items-center justify-center lg:flex"
+            className="hidden items-center justify-center xl:flex"
           >
             <HeroVisual />
           </motion.div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 interface MagneticProps {
   children: ReactNode;
@@ -19,8 +19,10 @@ export function Magnetic({ children, strength = 0.35, className = "" }: Magnetic
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 150, damping: 12 });
   const springY = useSpring(y, { stiffness: 150, damping: 12 });
+  const reduceMotion = useReducedMotion();
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (reduceMotion) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     x.set((e.clientX - (rect.left + rect.width / 2)) * strength);

@@ -50,7 +50,7 @@ import {
   SiGoogleanalytics,
 } from "react-icons/si";
 
-type IconCmp = ComponentType<{ className?: string }>;
+type IconCmp = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
 const CATEGORY_META: Record<string, { icon: IconCmp; badge: string; color: string }> = {
   "Backend & Languages": { icon: Server, badge: "bg-blue-500/15", color: "text-blue-500" },
@@ -139,7 +139,7 @@ export function Skills() {
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${meta.badge}`}
                   >
-                    <CatIcon className={`h-5 w-5 ${meta.color}`} />
+                    <CatIcon className={`h-5 w-5 ${meta.color}`} aria-hidden="true" />
                   </span>
                   <h3 className="text-lg font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white dark:group-hover:text-primary-dark">
                     {category.name}
@@ -159,7 +159,7 @@ export function Skills() {
                         whileHover={{ scale: 1.08, y: -2 }}
                         className="inline-flex cursor-default items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary transition-colors hover:bg-primary/20 dark:bg-primary-dark/20 dark:text-primary-dark dark:hover:bg-primary-dark/30"
                       >
-                        <SkillIcon className={`h-4 w-4 shrink-0 ${s.color}`} />
+                        <SkillIcon className={`h-4 w-4 shrink-0 ${s.color}`} aria-hidden="true" />
                         {skill}
                       </motion.span>
                     );

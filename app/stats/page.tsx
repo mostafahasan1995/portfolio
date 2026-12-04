@@ -89,7 +89,7 @@ export default function StatsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-16 dark:bg-slate-950">
+    <div className="min-h-screen bg-gray-50 px-4 py-16 dark:bg-slate-950">
       <div className="mx-auto max-w-6xl">
         <Link
           href="/"
@@ -125,7 +125,7 @@ export default function StatsPage() {
               <button
                 type="submit"
                 disabled={loading || !passcode}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50 dark:bg-primary-dark dark:hover:bg-blue-600"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50 dark:bg-primary-dark dark:text-slate-950 dark:hover:bg-blue-300"
               >
                 {loading ? (
                   <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -140,7 +140,7 @@ export default function StatsPage() {
           <Dashboard passcode={passcode} />
         )}
       </div>
-    </main>
+    </div>
   );
 }
 

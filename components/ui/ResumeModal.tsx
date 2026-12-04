@@ -1,7 +1,8 @@
 "use client";
 
 import { X, Download, Printer } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { getYearsOfExperience } from "@/lib/experience";
 
@@ -10,7 +11,23 @@ interface ResumeModalProps {
   onClose: () => void;
 }
 
+// Official CV, served from /public.
+const RESUME_PDF = "/Mostafa_Ali_Hasan_Resume_2026.pdf";
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), iframe, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const titleId = useId();
+
+  // Portals need document.body, which only exists after mount.
+  useEffect(() => setMounted(true), []);
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -22,13 +39,58 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     };
   }, [isOpen]);
 
+  // Escape to close, Tab focus trap, initial focus and focus restore.
   useEffect(() => {
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+
+    const focusables = () =>
+      Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
+
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !dialogRef.current?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !dialogRef.current?.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    if (isOpen) window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [isOpen, onClose]);
+
+    // Focus can still leave via the iframe; pull it back into the dialog.
+    const handleFocusIn = (e: FocusEvent) => {
+      if (dialogRef.current && !dialogRef.current.contains(e.target as Node)) {
+        focusables()[0]?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKey);
+    document.addEventListener("focusin", handleFocusIn);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("focusin", handleFocusIn);
+      previouslyFocused?.focus?.();
+    };
+  }, [isOpen]);
+
+  // Escape inside the (same-origin) preview iframe should close the modal too.
+  const handleFrameLoad = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
+    e.currentTarget.contentWindow?.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") onCloseRef.current();
+    });
+  };
 
   const generateResumeHTML = () => {
     const years = getYearsOfExperience();
@@ -38,7 +100,6 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mostafa Ali Hasan - CV</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -237,35 +298,8 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
     </div>
 
-    <script>
-        function downloadPDF() {
-            const el = document.getElementById('cv');
-            const opt = {
-                margin: 0,
-                filename: 'Mostafa_Ali_Hasan_CV.pdf',
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-            html2pdf().set(opt).from(el).save();
-        }
-    </script>
-
 </body>
 </html>`;
-  };
-
-  const handleDownload = () => {
-    const html = generateResumeHTML();
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Mostafa_Ali_Hasan_CV.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
   };
 
   const handlePrint = () => {
@@ -273,13 +307,19 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     if (printWindow) {
       printWindow.document.write(generateResumeHTML());
       printWindow.document.close();
-      printWindow.onload = () => {
+      const doPrint = () => {
+        printWindow.focus();
         printWindow.print();
       };
+      // With no external scripts the document may already be loaded here.
+      if (printWindow.document.readyState === "complete") doPrint();
+      else printWindow.addEventListener("load", doPrint, { once: true });
     }
   };
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -288,9 +328,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-0 backdrop-blur-sm sm:p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-0 backdrop-blur-sm sm:p-4"
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -300,18 +344,19 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-2 border-b border-gray-200 p-3 dark:border-slate-700 sm:p-4">
-              <h2 className="truncate text-lg font-bold text-gray-900 dark:text-white sm:text-xl">
+              <h2 id={titleId} className="truncate text-lg font-bold text-gray-900 dark:text-white sm:text-xl">
                 Resume / CV
               </h2>
               <div className="flex shrink-0 items-center space-x-1.5 sm:space-x-2">
-                <button
-                  onClick={handleDownload}
-                  className="inline-flex items-center space-x-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:hover:bg-blue-600 sm:px-4"
-                  aria-label="Download Resume"
+                <a
+                  href={RESUME_PDF}
+                  download="Mostafa_Ali_Hasan_Resume_2026.pdf"
+                  className="inline-flex items-center space-x-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:text-slate-950 dark:hover:bg-blue-300 sm:px-4"
+                  aria-label="Download Resume (PDF)"
                 >
-                  <Download className="h-4 w-4" />
+                  <Download className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Download</span>
-                </button>
+                </a>
                 <button
                   onClick={handlePrint}
                   className="inline-flex items-center space-x-2 rounded-lg bg-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-300 dark:bg-slate-700 dark:text-gray-300 dark:hover:bg-slate-600 sm:px-4"
@@ -321,6 +366,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <span className="hidden sm:inline">Print</span>
                 </button>
                 <button
+                  ref={closeRef}
                   onClick={onClose}
                   className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-200"
                   aria-label="Close Resume"
@@ -336,11 +382,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 srcDoc={generateResumeHTML()}
                 className="h-full w-full border-0"
                 title="Resume Preview"
+                onLoad={handleFrameLoad}
               />
             </div>
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
