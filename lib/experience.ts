@@ -14,10 +14,10 @@ export function getYearsOfExperience(from: Date = new Date()): number {
   return Math.max(0, years);
 }
 
-/** Professional summary with the live experience count injected. */
+/** Professional summary (matches the official CV) with the live experience count injected. */
 export function getProfessionalSummary(from: Date = new Date()): string {
   const years = getYearsOfExperience(from);
-  return `Senior Software Engineer with over ${years} years of full-stack development experience, specializing in scalable microservices and high-performance systems. Expert in backend technologies including Node.js and Go (Golang), with strong frontend proficiency in React.js and Next.js. Proven team leader with 2+ years managing development teams. Strong track record delivering production-ready solutions for blockchain, e-commerce, and enterprise applications across the entire stack.`;
+  return `Senior Software Engineer with ${years}+ years of full-stack experience building scalable microservices, multi-tenant SaaS platforms and high-performance backends with Node.js (NestJS), Go (Golang), TypeScript, React and Next.js. Also skilled in business analysis (requirements, user stories, process mapping) and in the maintenance and modernization of live production systems. Led a team of 5+ engineers and has delivered blockchain, e-commerce, tourism and enterprise applications for remote teams in Germany, the UAE and Turkey since 2018.`;
 }
 
 const MONTHS = [

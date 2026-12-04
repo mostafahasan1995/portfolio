@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
             <h3 className="text-white text-lg font-bold mb-4">Mostafa Ali Hasan</h3>
-            <p className="text-sm">Senior Software Engineer & Team Lead</p>
+            <p className="text-sm">{personal.title}</p>
             <p className="text-sm mt-2">{personal.location}</p>
           </div>
 
@@ -25,7 +25,7 @@ export function Footer() {
                 <span>{personal.email}</span>
               </a>
               <a
-                href={`tel:${personal.phone.primary}`}
+                href={`tel:${personal.phone.tel}`}
                 className="flex items-center space-x-2 hover:text-white transition-colors"
               >
                 <Phone className="h-4 w-4" />

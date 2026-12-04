@@ -18,6 +18,7 @@ import {
   CalendarCheck,
   KeyRound,
   Gavel,
+  HardDrive,
   type LucideIcon,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -46,6 +47,7 @@ const CATEGORY: Record<
   booking: { icon: CalendarCheck, label: "Booking Platform" },
   realestate: { icon: KeyRound, label: "Real Estate" },
   auction: { icon: Gavel, label: "Real-Time Auctions" },
+  storage: { icon: HardDrive, label: "Cloud Storage" },
 };
 
 const ACCENT: Record<NonNullable<Project["accent"]>, string> = {

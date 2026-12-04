@@ -9,6 +9,6 @@ export const education: Education = {
   degree: "Bachelor's Degree in Informatics Engineering",
   institution: "Aleppo University",
   location: "Syria",
-  graduationYear: "2018",
+  graduationYear: "2019",
 };
 

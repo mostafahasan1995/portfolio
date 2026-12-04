@@ -16,7 +16,7 @@ const years = getYearsOfExperience();
 
 export const metadata: Metadata = {
   title: "Mostafa Ali Hasan - Senior Software Engineer & Team Lead",
-  description: `Senior Software Engineer with ${years} years of experience building enterprise-grade applications. Specialized in full-stack development with Node.js, Go, React, and Next.js. Proven track record architecting scalable microservices and leading development teams.`,
+  description: `Senior Software Engineer & Team Lead with ${years}+ years of full-stack experience building scalable microservices, multi-tenant SaaS platforms and high-performance backends with Node.js (NestJS), Go, TypeScript, React and Next.js.`,
   keywords: [
     "Software Engineer",
     "Full Stack Developer",
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     "Blockchain",
     "Backend Developer",
     "Dubai",
-    "Lebanon",
+    "Syria",
     "Remote Developer",
   ],
   authors: [{ name: "Mostafa Ali Hasan" }],
   creator: "Mostafa Ali Hasan",
   openGraph: {
     title: "Mostafa Ali Hasan - Senior Software Engineer & Team Lead",
-    description: `Senior Software Engineer with ${years} years of experience building enterprise-grade applications. Specialized in full-stack development with Node.js, Go, React, and Next.js.`,
+    description: `Senior Software Engineer & Team Lead with ${years}+ years of full-stack experience: Node.js (NestJS), Go, TypeScript, React and Next.js.`,
     type: "website",
     url: personal.portfolio,
     locale: "en_US",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Mostafa Ali Hasan - Senior Software Engineer & Team Lead",
-    description: `Senior Software Engineer with ${years} years of experience building enterprise-grade applications.`,
+    description: `Senior Software Engineer & Team Lead with ${years}+ years of full-stack experience.`,
   },
   robots: {
     index: true,

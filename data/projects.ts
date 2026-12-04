@@ -11,6 +11,7 @@ export interface Project {
     | "booking"
     | "realestate"
     | "auction"
+    | "storage"
     | "web"
     | "enterprise"
     | "ecommerce"
@@ -53,11 +54,19 @@ export const projects: Project[] = [
     image: "/projects/withu.webp",
   },
   {
-    // Placeholder: description and screenshot to be finalized by the owner.
     name: "Multi-Tenant Store Platform & Telegram Bots",
     description:
       "Multi-tenant platform for online stores where every store gets its own Telegram bot. Store staff review requests in dedicated Telegram groups, owners run the business from an admin console, and customers use a Telegram mini app. Backed by NestJS, Prisma and PostgreSQL with strict tenant isolation, a React console and Docker-based deployment.",
-    technologies: ["NestJS", "Prisma", "PostgreSQL", "React", "Telegram Bot API", "Telegram Mini Apps", "Docker"],
+    technologies: [
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Redis + BullMQ",
+      "grammY (Telegram bots)",
+      "React 19 + TanStack",
+      "Telegram Mini App (TanStack Start)",
+      "Docker + Caddy",
+    ],
     category: "saas",
     accent: "blue",
     image: "/projects/store-platform.webp",
@@ -94,17 +103,16 @@ export const projects: Project[] = [
   },
   {
     name: "Neargami Platform",
-    description: "Modern web platform featuring responsive design and interactive user experience. Built with React, Next.js, and TypeScript with Tailwind CSS for styling. Deployed to production with optimized performance.",
+    description: "Interactive, responsive web platform built with React, Next.js, TypeScript and Tailwind CSS, deployed to production with optimized performance.",
     technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     link: "https://www.neargami.com/",
     category: "web",
     accent: "cyan",
   },
   {
-    name: "Imkan - LARSA Enterprise Platform",
-    description: "Enterprise platform developed for LARSA Technologies featuring modern UI/UX with responsive design. Full-stack development with admin dashboard for content management and user administration. Built with React, Next.js, and TypeScript.",
-    technologies: ["React", "Next.js", "TypeScript", "Full-stack Development"],
-    link: "https://imkan.larsa.io/",
+    name: "Imkan - Enterprise Tourism & Business Platform",
+    description: "Backend engineer on an enterprise microservices platform built with Node.js and MongoDB: tourism booking, email service, CRM, HR management, marketing automation, file service and RBAC user management.",
+    technologies: ["Node.js", "MongoDB", "Microservices", "RBAC"],
     category: "enterprise",
     accent: "violet",
   },
@@ -124,9 +132,10 @@ export const projects: Project[] = [
     accent: "indigo",
   },
   {
-    name: "Competition & Awards Microservices",
-    description: "Scalable microservices system built with Node.js and Go for competition management, real-time scoring, and automated award distribution.",
+    name: "HA Government Portal & Competition Management System",
+    description: "Backend engineer on a government competition and awards system built on a scalable Node.js and Go microservices architecture, with real-time scoring, automated award distribution and enterprise-grade security.",
     technologies: ["Node.js", "Go", "Microservices", "Redis", "PostgreSQL"],
+    link: "https://www.ha.ae/en",
     category: "microservices",
     accent: "emerald",
   },
@@ -152,8 +161,15 @@ export const projects: Project[] = [
     accent: "rose",
   },
   {
+    name: "Drive - Cloud Storage & File Management System",
+    description: "Google Drive-style cloud storage built with Go (Golang): hierarchical folders, file upload and download, advanced search, sharing and permissions.",
+    technologies: ["Go (Golang)", "File Storage", "Search", "Permissions"],
+    category: "storage",
+    accent: "teal",
+  },
+  {
     name: "Enterprise ERP System",
-    description: "Full-featured ERP solution including email management, CRM, user authentication, file management, and system configuration using NestJS and microservices architecture.",
+    description: "NestJS microservices ERP with email management, CRM, authentication, file management and configuration.",
     technologies: [
       "NestJS",
       "Microservices",

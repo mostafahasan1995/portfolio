@@ -75,7 +75,7 @@ export function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
                 </span>
-                Available for opportunities
+                Available immediately
               </span>
             </motion.div>
 
@@ -96,18 +96,19 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="mb-6 flex items-center justify-center space-x-2 text-gray-700 dark:text-gray-300 xl:justify-start"
+              className="mb-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-gray-700 dark:text-gray-300 xl:justify-start"
             >
-              <MapPin className="h-5 w-5 text-primary dark:text-primary-dark" />
+              <MapPin className="h-5 w-5 text-primary dark:text-primary-dark" aria-hidden="true" />
               <span className="text-lg">{personal.location}</span>
+              <span className="hidden text-gray-400 dark:text-gray-500 sm:inline" aria-hidden="true">·</span>
+              <span className="text-lg">Open to relocation and remote work</span>
             </motion.div>
 
             <motion.p
               variants={item}
               className="mx-auto mb-8 max-w-xl text-base text-gray-600 dark:text-gray-400 sm:text-lg xl:mx-0"
             >
-              Senior Software Engineer &amp; Team Lead crafting scalable enterprise
-              solutions with modern technologies.
+              {personal.title} · {personal.headline}
             </motion.p>
 
             <motion.div
@@ -118,7 +119,6 @@ export function Hero() {
                 <button
                   onClick={() => setIsResumeOpen(true)}
                   className="group relative inline-flex items-center space-x-2 overflow-hidden rounded-lg bg-primary px-6 py-3 font-medium text-white shadow-lg shadow-primary/30 transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:bg-primary-dark dark:text-slate-950 dark:shadow-primary-dark/30 dark:hover:bg-blue-300"
-                  aria-label="View Resume"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                   <FileText className="h-5 w-5" />
@@ -130,7 +130,6 @@ export function Hero() {
                 <a
                   href={`mailto:${personal.email}`}
                   className="glass inline-flex items-center space-x-2 rounded-lg px-6 py-3 font-medium text-primary transition-colors hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:text-primary-dark dark:hover:bg-slate-800/80"
-                  aria-label="Send email"
                 >
                   <Mail className="h-5 w-5" />
                   <span>Email Me</span>
@@ -143,7 +142,6 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="glass inline-flex items-center space-x-2 rounded-lg px-6 py-3 font-medium text-primary transition-colors hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:text-primary-dark dark:hover:bg-slate-800/80"
-                  aria-label="Visit LinkedIn profile"
                 >
                   <Linkedin className="h-5 w-5" />
                   <span>LinkedIn</span>
@@ -156,7 +154,6 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="glass inline-flex items-center space-x-2 rounded-lg px-6 py-3 font-medium text-primary transition-colors hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:text-primary-dark dark:hover:bg-slate-800/80"
-                  aria-label="Visit GitHub profile"
                 >
                   <Github className="h-5 w-5" />
                   <span>GitHub</span>

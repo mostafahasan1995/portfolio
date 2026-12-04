@@ -139,24 +139,29 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             line-height: 1.55;
             overflow-wrap: break-word;
         }
-        h1 { font-size: 26px; color: #1a1a1a; margin-bottom: 3px; }
+        h1 { font-size: 28px; color: #1f3864; margin-bottom: 3px; }
         .subtitle { font-size: 15px; color: #555; margin-bottom: 10px; }
         .contact-info { font-size: 13px; color: #444; line-height: 1.7; margin-bottom: 4px; overflow-wrap: anywhere; }
-        .contact-info a { color: #0055aa; text-decoration: none; overflow-wrap: anywhere; }
+        .contact-info a { color: #1f4e9c; text-decoration: underline; overflow-wrap: anywhere; }
         hr { border: none; border-top: 1.5px solid #ccc; margin: 12px 0; }
         h2 {
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #1a1a1a;
-            border-bottom: 1.5px solid #1a1a1a;
+            color: #1f3864;
+            border-bottom: 1px solid #c9d3e3;
             padding-bottom: 3px;
             margin-top: 18px;
             margin-bottom: 10px;
         }
-        h3 { font-size: 13.5px; color: #1a1a1a; margin-top: 12px; margin-bottom: 1px; font-weight: bold; }
-        .company { font-size: 13px; color: #444; margin-bottom: 1px; }
-        .date { font-size: 12px; color: #777; font-style: italic; margin-bottom: 6px; }
+        h3 { font-size: 13.5px; color: #1a1a1a; font-weight: bold; }
+        .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 12px; margin-top: 12px; }
+        .row .project-title { margin-top: 0; }
+        .company { font-size: 13px; color: #666; margin-bottom: 4px; }
+        .company strong { color: #1f4e9c; }
+        .date { font-size: 12px; color: #666; white-space: nowrap; }
+        .role { font-weight: normal; color: #666; }
+        .link { font-size: 12px; color: #1f4e9c; white-space: nowrap; }
         ul { margin-left: 18px; margin-bottom: 10px; }
         li { margin-bottom: 4px; font-size: 12.5px; line-height: 1.45; }
         p { margin-bottom: 8px; font-size: 12.5px; line-height: 1.45; }
@@ -188,113 +193,94 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     <div id="cv">
 
         <h1>Mostafa Ali Hasan</h1>
-        <div class="subtitle">Senior Full Stack Developer</div>
+        <div class="subtitle">Senior Software Engineer &amp; Team Lead | Full Stack &amp; Backend (Node.js, NestJS, Go, React)</div>
 
         <div class="contact-info">
-            mostafa1995hasan@gmail.com &nbsp;|&nbsp; +963930066629<br>
-            <a href="https://www.linkedin.com/in/mostafa-hasan-972aa93b4">linkedin.com/in/mostafa-hasan-972aa93b4</a> &nbsp;|&nbsp;
-            <a href="https://mostafa-ali-hasan.vercel.app/">mostafa-ali-hasan.vercel.app</a>
+            <a href="mailto:mostafa1995hasan@gmail.com">mostafa1995hasan@gmail.com</a> | <a href="tel:+963930066629">+963 930 066 629</a> | <a href="https://www.linkedin.com/in/mostafa-hasan-972aa93b4">linkedin.com/in/mostafa-hasan-972aa93b4</a><br>
+            <a href="https://mostafa-ali-hasan.vercel.app/">mostafa-ali-hasan.vercel.app</a> | Syria (UTC+3) | Open to relocation and remote work | Available immediately
         </div>
 
-        <hr>
-
         <h2>Professional Summary</h2>
-        <p>Senior Full Stack Developer with over ${years} years of experience building scalable, production-grade web applications using modern JavaScript and Python stacks. Proficient in Angular (TypeScript) and React for frontend development, and Node.js, NestJS, and Django (Python) for backend services. Strong expertise in PostgreSQL, relational database design, RESTful API architecture, and microservices. Experienced in Agile/Scrum environments with a strong track record of cross-functional collaboration and delivering multi-tenant enterprise solutions.</p>
+        <p>Senior Software Engineer with ${years}+ years of full-stack experience building scalable microservices, multi-tenant SaaS platforms and high-performance backends with Node.js (NestJS), Go (Golang), TypeScript, React and Next.js. Also skilled in business analysis (requirements, user stories, process mapping) and in the maintenance and modernization of live production systems. Led a team of 5+ engineers and has delivered blockchain, e-commerce, tourism and enterprise applications for remote teams in Germany, the UAE and Turkey since 2018.</p>
 
-        <h2>Technical Skills</h2>
-        <div class="skills-line"><strong>Backend & Languages:</strong> Node.js, Python (Django, Django REST Framework, FastAPI), Go (Golang), JavaScript (ES6+), TypeScript, Java (Spring Boot)</div>
-        <div class="skills-line"><strong>Frontend:</strong> Angular (TypeScript, RxJS, NgRx), React.js, Next.js, Tailwind CSS, Responsive Design</div>
-        <div class="skills-line"><strong>Frameworks:</strong> NestJS, Express.js, Django, FastAPI, Prisma ORM</div>
-        <div class="skills-line"><strong>Databases:</strong> PostgreSQL (incl. JSONB), MongoDB, MySQL, Redis, Oracle — hybrid data architecture experience</div>
-        <div class="skills-line"><strong>APIs:</strong> RESTful APIs, API-first Architecture, GraphQL, WebSockets, Microservices Architecture</div>
-        <div class="skills-line"><strong>DevOps & Cloud:</strong> Docker, AWS (EC2, S3, Lambda), Git, CI/CD, Kubernetes, Vercel, Cloudflare</div>
-        <div class="skills-line"><strong>Blockchain:</strong> Solidity, Web3.js, Hardhat, Smart Contracts</div>
-        <div class="skills-line"><strong>Tools:</strong> Postman, Swagger, Jira, Trello, Elasticsearch, Google Analytics, Celery</div>
-        <div class="skills-line"><strong>Soft Skills:</strong> Strong analytical & problem-solving skills, Agile/Scrum, Team Leadership, Cross-functional collaboration, English B2+</div>
+        <h2>Skills</h2>
+        <div class="skills-line"><strong>Languages:</strong> JavaScript (ES6+), TypeScript, Go (Golang), Java, SQL</div>
+        <div class="skills-line"><strong>Backend &amp; APIs:</strong> Node.js, NestJS, Express.js, Spring Boot, Prisma ORM, RESTful APIs, GraphQL, WebSockets, RabbitMQ, Swagger/OpenAPI, Postman</div>
+        <div class="skills-line"><strong>Frontend:</strong> React.js, Next.js, Tailwind CSS, Responsive Design</div>
+        <div class="skills-line"><strong>Databases:</strong> PostgreSQL, MySQL, MongoDB, Oracle, Redis, Elasticsearch</div>
+        <div class="skills-line"><strong>Cloud &amp; DevOps:</strong> AWS (EC2, S3, Lambda), Docker, Kubernetes, CI/CD (GitHub Actions, GitLab CI), Git, Linux, System Administration, Networking Fundamentals, Vercel, Cloudflare</div>
+        <div class="skills-line"><strong>Architecture &amp; Quality:</strong> System Design, Microservices, Event-Driven Architecture, Multi-Tenant SaaS, Row-Level Security, Caching, Performance Optimization, Unit &amp; Integration Testing</div>
+        <div class="skills-line"><strong>Business Analysis:</strong> Requirements Gathering &amp; Elicitation, Stakeholder Workshops, Business Process Mapping, User Stories &amp; Acceptance Criteria, Functional Specifications, Gap Analysis, UAT Support</div>
+        <div class="skills-line"><strong>Systems Maintenance:</strong> Production Support, Troubleshooting &amp; Root Cause Analysis, Bug Fixing, Refactoring, Legacy System Modernization, Dependency &amp; Security Updates, Monitoring</div>
+        <div class="skills-line"><strong>Blockchain &amp; AI:</strong> Solidity, Smart Contracts, Web3.js, Hardhat, AI Agents for Workflow Automation (GitHub, Notion)</div>
+        <div class="skills-line"><strong>Leadership &amp; Tools:</strong> Team Leadership, Agile/Scrum, Sprint Planning, Code Reviews, Project Management, Client Communication, Jira, Trello, Google Analytics, SEO &amp; Digital Marketing, MS Office, Google Workspace</div>
 
         <h2>Professional Experience</h2>
 
-        <h3>Senior Full Stack JS Developer</h3>
-        <div class="company">L-One Systems GmbH | Remote</div>
-        <div class="date">April 2026 - Present</div>
+        <div class="row"><h3>Senior Full Stack JavaScript Developer</h3><span class="date">Apr 2026 – Present</span></div>
+        <div class="company"><strong>L-One Systems GmbH</strong> | Germany (Remote)</div>
         <ul>
-            <li>Architect and deliver production-grade, multi-tenant applications using Angular (TypeScript) and NestJS</li>
-            <li>Build modular, component-driven frontends with Angular and scalable REST API backends backed by PostgreSQL and Prisma ORM</li>
-            <li>Design tenant-isolated data models and implement row-level security patterns ensuring strict data separation for thousands of users</li>
-            <li>Drive full workflow automation by integrating AI agents — connecting GitHub and Notion to automate PR reviews, changelog generation, and documentation</li>
-            <li>Champion modular, testable code throughout the monorepo with a strong focus on reliability, security, and performance</li>
-            <li>Actively participate in Agile ceremonies and technical meetings, collaborating effectively across cross-functional teams</li>
+            <li>Architect and deliver production-grade multi-tenant SaaS applications: React frontends and NestJS backends with PostgreSQL, Prisma ORM and Redis caching for real-time performance.</li>
+            <li>Design tenant-isolated data models and row-level security, keeping data separate for thousands of users.</li>
+            <li>Perform business analysis with clients and stakeholders: gather requirements, map business processes and workflows, and turn them into user stories, acceptance criteria and technical specifications.</li>
+            <li>Handle systems maintenance for live production applications: monitor and troubleshoot incidents, trace root causes, fix defects, refactor and modernize legacy modules, and apply dependency and security updates.</li>
+            <li>Automate the development lifecycle with AI agents connected to GitHub and Notion for pull-request reviews, changelog generation, task management and documentation.</li>
+            <li>Champion modular, testable code across the monorepo with a focus on reliability, security and performance, taking features from idea to production faster.</li>
         </ul>
 
-        <h3>Senior Software Engineer</h3>
-        <div class="company">LARSA Technologies | Dubai, UAE (Remote)</div>
-        <div class="date">April 2024 - April 2026 (2 years)</div>
+        <div class="row"><h3>Senior Software Engineer</h3><span class="date">Apr 2024 – Apr 2026</span></div>
+        <div class="company"><strong>LARSA Technologies</strong> | Dubai, UAE (Remote)</div>
         <ul>
-            <li>Full-stack development using Node.js, Go, Angular, and React for enterprise-grade applications</li>
-            <li>Designed and built RESTful API-first architecture for a blockchain educational platform serving thousands of users</li>
-            <li>Implemented multi-tenant architecture with isolated data models and per-tenant configurations using PostgreSQL</li>
-            <li>Built backend services for tourism and competition management platforms with real-time processing</li>
-            <li>Applied hybrid data architecture combining PostgreSQL (with JSONB), MongoDB for flexible data needs</li>
-            <li>Optimized database performance and implemented Redis caching for high-traffic, scalable systems</li>
+            <li>Delivered full-stack enterprise applications with a focus on backend architecture in Node.js and Go.</li>
+            <li>Architected scalable multi-tenant microservices for competition management, awards and blockchain platforms, with isolated data, configuration and customization per tenant.</li>
+            <li>Built RESTful APIs and backend services for a blockchain education platform serving thousands of users.</li>
+            <li>Engineered backend infrastructure for tourism and ride-hailing platforms with real-time processing.</li>
+            <li>Developed admin dashboards and frontend interfaces with React and Next.js.</li>
+            <li>Optimized database performance and implemented Redis caching strategies for high-traffic applications.</li>
         </ul>
 
-        <h3>Senior Full Stack Engineer & Team Lead</h3>
-        <div class="company">RAMMAZ Tech | Istanbul, Turkey (Remote)</div>
-        <div class="date">March 2021 - April 2024 (3 years 2 months)</div>
+        <div class="row"><h3>Senior Full Stack Engineer &amp; Team Lead</h3><span class="date">Mar 2021 – Apr 2024</span></div>
+        <div class="company"><strong>RAMMAZ Tech</strong> | Istanbul, Turkey (Remote)</div>
         <ul>
-            <li>Led development team of 5+ engineers in an Agile/Scrum environment with sprint planning and code reviews</li>
-            <li>Built full-stack applications with Angular (TypeScript) for frontend and Node.js/NestJS for backend</li>
-            <li>Developed Python (Django) services for data processing and REST API integrations</li>
-            <li>Architected e-commerce microservices platform using RabbitMQ (Celery-compatible async tasks), MongoDB, and Oracle</li>
-            <li>Designed relational database schemas in PostgreSQL with a strong focus on performance and data integrity</li>
-            <li>Implemented event-driven, API-first architecture for inter-service communication</li>
-            <li>Managed AWS deployments and CI/CD pipelines; improved system performance by 40%</li>
+            <li>Led a development team of 5+ engineers, running code reviews and sprint planning.</li>
+            <li>Improved system performance by 40% through optimization and performance-critical services written in Go.</li>
+            <li>Architected full-stack applications with Node.js, Go (Golang), React and Next.js, including Go backend services for high-performance, concurrent processing.</li>
+            <li>Architected an event-driven e-commerce platform on microservices with RabbitMQ, MongoDB and Oracle.</li>
+            <li>Built the W2 blockchain education platform with Node.js and Go, featuring interactive learning modules and real-time blockchain data integration.</li>
+            <li>Developed blockchain solutions with Solidity smart contracts.</li>
+            <li>Managed AWS deployments and CI/CD pipelines.</li>
         </ul>
 
-        <h3>Full Stack Engineer</h3>
-        <div class="company">Abraa.com | Remote</div>
-        <div class="date">August 2018 - March 2021 (2 years 8 months)</div>
+        <div class="row"><h3>Full Stack Engineer</h3><span class="date">Aug 2018 – Mar 2021</span></div>
+        <div class="company"><strong>Abraa.com</strong> | Remote</div>
         <ul>
-            <li>Built full-stack web applications with Angular and Django (Python) from concept to production deployment</li>
-            <li>Designed and optimized PostgreSQL relational database schemas and complex queries</li>
-            <li>Developed RESTful APIs using Django REST Framework and integrated third-party payment gateways</li>
-            <li>Collaborated in cross-functional Agile teams to deliver multi-language, multi-region e-commerce features</li>
+            <li>Built full-stack features for Abraa.com, a MENA e-commerce marketplace, from concept to deployment with React, Node.js, Express.js and MongoDB.</li>
+            <li>Worked on the product catalog, RFQ (request for quotation) system and multi-language support; integrated third-party APIs and payment gateways.</li>
+            <li>Designed database schemas and optimized queries.</li>
         </ul>
 
         <h2>Key Projects</h2>
 
-        <div class="project-title">HA Government Portal & Competition Management System</div>
-        <p><strong>Role: Backend Engineer</strong> — Government microservices project built with Node.js and Go, featuring real-time scoring, automated award distribution, PostgreSQL data modeling, and enterprise-grade API-first design. <a href="https://www.ha.ae/en">View Project</a></p>
+        <div class="row"><div class="project-title">Neargami Platform</div><a class="link" href="https://www.neargami.com/">neargami.com</a></div>
+        <p>Interactive, responsive web platform built with React, Next.js, TypeScript and Tailwind CSS.</p>
 
-        <div class="project-title">Imkan - Enterprise Tourism & Business Platform</div>
-        <p><strong>Role: Backend Engineer</strong> — Microservices system with Email, CRM, HR, Marketing, Files, and RBAC user management. Built with Node.js and MongoDB with hybrid PostgreSQL integration. <a href="https://imkan.larsa.io/">View Project</a></p>
+        <div class="row"><div class="project-title">HA Government Portal &amp; Competition Management System <span class="role">| Backend Engineer</span></div><a class="link" href="https://www.ha.ae/en">ha.ae</a></div>
+        <p>Government competition and awards system on a scalable Node.js and Go microservices architecture, with real-time scoring, automated award distribution and enterprise-grade security.</p>
 
-        <div class="project-title">Abraa.com - E-commerce Marketplace</div>
-        <p>Full-stack marketplace for the MENA region. Built with Angular, Django REST Framework, and PostgreSQL. Features product catalog, RFQ system, secure payments, and multi-language support. <a href="https://www.abraa.com/">View Project</a></p>
+        <div class="row"><div class="project-title">Imkan – Enterprise Tourism &amp; Business Platform <span class="role">| Backend Engineer</span></div></div>
+        <p>Enterprise microservices platform (Node.js, MongoDB) with tourism booking, email service, CRM, HR management, marketing automation, file service and RBAC user management.</p>
 
-        <div class="project-title">W2 Blockchain Educational Platform</div>
-        <p>Backend infrastructure for a blockchain learning platform using Node.js and Go, with real-time data integration and interactive learning modules.</p>
-
-        <div class="project-title">Drive - Cloud Storage & File Management System</div>
-        <p>Google Drive-like platform built with Go (Golang) featuring hierarchical folder structure, advanced search, file sharing, and permission management.</p>
+        <div class="project-title">Drive – Cloud Storage &amp; File Management System</div>
+        <p>Google Drive-style cloud storage built with Go (Golang): hierarchical folders, file upload and download, advanced search, sharing and permissions.</p>
 
         <div class="project-title">Enterprise ERP System</div>
-        <p>Full-featured ERP using NestJS microservices — covering email, CRM, authentication, file management, and system configuration with role-based access control.</p>
+        <p>NestJS microservices ERP with email management, CRM, authentication, file management and configuration.</p>
 
         <h2>Education</h2>
-        <h3>Bachelor's Degree in Informatics Engineering</h3>
-        <div class="company">Aleppo University, Syria</div>
-        <div class="date">Graduated 2018</div>
+        <div class="row"><div><strong>Bachelor's Degree in Informatics Engineering</strong> | Aleppo University, Syria</div><span class="date">2019</span></div>
 
         <h2>Languages</h2>
-        <p><strong>English:</strong> B2+ (Fluent) &nbsp;|&nbsp; <strong>Arabic:</strong> Native</p>
-
-        <h2>Additional Information</h2>
-        <ul>
-            <li>Open to full-time opportunities and remote work</li>
-            <li>Available for immediate start</li>
-            <li>Willing to relocate</li>
-        </ul>
+        <p>English (Fluent) | Arabic (Native) | German (A1) | French (A1)</p>
 
     </div>
 

@@ -6,17 +6,22 @@ import { skillCategories } from "@/data";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import {
   Server,
-  Layers,
   Database,
   Cloud,
   Webhook,
   Blocks,
   LayoutDashboard,
-  Wrench,
   Boxes,
   HardHat,
   ScrollText,
   Code2,
+  Braces,
+  Network,
+  ClipboardList,
+  Wrench,
+  Users,
+  Bot,
+  Smartphone,
   Infinity as InfinityIcon,
 } from "lucide-react";
 import {
@@ -24,7 +29,8 @@ import {
   SiGo,
   SiJavascript,
   SiTypescript,
-  SiSpring,
+  SiOpenjdk,
+  SiSpringboot,
   SiNestjs,
   SiExpress,
   SiPrisma,
@@ -32,75 +38,89 @@ import {
   SiMongodb,
   SiMysql,
   SiRedis,
+  SiElasticsearch,
   SiDocker,
   SiGit,
   SiKubernetes,
+  SiLinux,
   SiVercel,
   SiCloudflare,
   SiGraphql,
+  SiRabbitmq,
   SiSolidity,
   SiWeb3Dotjs,
   SiSocketdotio,
   SiReact,
   SiNextdotjs,
+  SiTailwindcss,
   SiPostman,
   SiSwagger,
   SiJira,
-  SiElasticsearch,
+  SiTrello,
   SiGoogleanalytics,
+  SiGoogle,
 } from "react-icons/si";
 
 type IconCmp = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
 const CATEGORY_META: Record<string, { icon: IconCmp; badge: string; color: string }> = {
-  "Backend & Languages": { icon: Server, badge: "bg-blue-500/15", color: "text-blue-500" },
-  Frameworks: { icon: Layers, badge: "bg-violet-500/15", color: "text-violet-500" },
-  Databases: { icon: Database, badge: "bg-emerald-500/15", color: "text-emerald-500" },
-  "DevOps & Cloud": { icon: Cloud, badge: "bg-sky-500/15", color: "text-sky-500" },
-  APIs: { icon: Webhook, badge: "bg-amber-500/15", color: "text-amber-500" },
-  Blockchain: { icon: Blocks, badge: "bg-indigo-500/15", color: "text-indigo-500" },
+  Languages: { icon: Braces, badge: "bg-blue-500/15", color: "text-blue-500" },
+  "Backend & APIs": { icon: Server, badge: "bg-violet-500/15", color: "text-violet-500" },
   Frontend: { icon: LayoutDashboard, badge: "bg-rose-500/15", color: "text-rose-500" },
-  Tools: { icon: Wrench, badge: "bg-slate-500/15", color: "text-slate-500" },
+  Databases: { icon: Database, badge: "bg-emerald-500/15", color: "text-emerald-500" },
+  "Cloud & DevOps": { icon: Cloud, badge: "bg-sky-500/15", color: "text-sky-500" },
+  "Architecture & Quality": { icon: Network, badge: "bg-indigo-500/15", color: "text-indigo-500" },
+  "Business Analysis": { icon: ClipboardList, badge: "bg-amber-500/15", color: "text-amber-500" },
+  "Systems Maintenance": { icon: Wrench, badge: "bg-teal-500/15", color: "text-teal-500" },
+  "Blockchain & AI": { icon: Blocks, badge: "bg-purple-500/15", color: "text-purple-500" },
+  "Leadership & Tools": { icon: Users, badge: "bg-slate-500/15", color: "text-slate-500" },
 };
 
 const SKILL: Record<string, { icon: IconCmp; color: string }> = {
-  "Node.js": { icon: SiNodedotjs, color: "text-[#5FA04E]" },
-  "Go (Golang)": { icon: SiGo, color: "text-[#00ADD8]" },
   "JavaScript (ES6+)": { icon: SiJavascript, color: "text-yellow-600 dark:text-yellow-400" },
   TypeScript: { icon: SiTypescript, color: "text-[#3178C6]" },
-  "Java (Spring Boot)": { icon: SiSpring, color: "text-[#6DB33F]" },
+  "Go (Golang)": { icon: SiGo, color: "text-[#00ADD8]" },
+  Java: { icon: SiOpenjdk, color: "text-gray-800 dark:text-gray-200" },
+  SQL: { icon: Database, color: "text-emerald-500" },
+  "Node.js": { icon: SiNodedotjs, color: "text-[#5FA04E]" },
   NestJS: { icon: SiNestjs, color: "text-[#E0234E]" },
   "Express.js": { icon: SiExpress, color: "text-gray-900 dark:text-white" },
+  "Spring Boot": { icon: SiSpringboot, color: "text-[#6DB33F]" },
   "Prisma ORM": { icon: SiPrisma, color: "text-gray-800 dark:text-gray-200" },
-  PostgreSQL: { icon: SiPostgresql, color: "text-[#4169E1]" },
-  MongoDB: { icon: SiMongodb, color: "text-[#47A248]" },
-  MySQL: { icon: SiMysql, color: "text-[#4479A1]" },
-  Redis: { icon: SiRedis, color: "text-[#FF4438]" },
-  Docker: { icon: SiDocker, color: "text-[#2496ED]" },
-  "AWS (EC2, S3, Lambda)": { icon: Cloud, color: "text-[#FF9900]" },
-  Git: { icon: SiGit, color: "text-[#F05032]" },
-  "CI/CD": { icon: InfinityIcon, color: "text-emerald-500" },
-  Kubernetes: { icon: SiKubernetes, color: "text-[#326CE5]" },
-  Vercel: { icon: SiVercel, color: "text-gray-900 dark:text-white" },
-  Cloudflare: { icon: SiCloudflare, color: "text-[#F38020]" },
   "RESTful APIs": { icon: Webhook, color: "text-sky-500" },
   GraphQL: { icon: SiGraphql, color: "text-[#E10098]" },
   WebSockets: { icon: SiSocketdotio, color: "text-gray-800 dark:text-gray-200" },
-  "Microservices Architecture": { icon: Boxes, color: "text-violet-500" },
-  Solidity: { icon: SiSolidity, color: "text-gray-800 dark:text-gray-200" },
-  "Web3.js": { icon: SiWeb3Dotjs, color: "text-[#F16822]" },
-  Hardhat: { icon: HardHat, color: "text-yellow-600 dark:text-yellow-400" },
-  "Smart Contracts": { icon: ScrollText, color: "text-amber-500" },
+  RabbitMQ: { icon: SiRabbitmq, color: "text-[#FF6600]" },
+  "Swagger/OpenAPI": { icon: SiSwagger, color: "text-[#4CA614]" },
+  Postman: { icon: SiPostman, color: "text-[#FF6C37]" },
   "React.js": { icon: SiReact, color: "text-[#087ea4] dark:text-[#61DAFB]" },
   "Next.js": { icon: SiNextdotjs, color: "text-gray-900 dark:text-white" },
-  Postman: { icon: SiPostman, color: "text-[#FF6C37]" },
-  Swagger: { icon: SiSwagger, color: "text-[#4CA614]" },
-  Jira: { icon: SiJira, color: "text-[#0052CC]" },
+  "Tailwind CSS": { icon: SiTailwindcss, color: "text-[#06B6D4]" },
+  "Responsive Design": { icon: Smartphone, color: "text-rose-500" },
+  PostgreSQL: { icon: SiPostgresql, color: "text-[#4169E1]" },
+  MySQL: { icon: SiMysql, color: "text-[#4479A1]" },
+  MongoDB: { icon: SiMongodb, color: "text-[#47A248]" },
+  Redis: { icon: SiRedis, color: "text-[#FF4438]" },
   Elasticsearch: { icon: SiElasticsearch, color: "text-[#00BFB3]" },
+  "AWS (EC2, S3, Lambda)": { icon: Cloud, color: "text-[#FF9900]" },
+  Docker: { icon: SiDocker, color: "text-[#2496ED]" },
+  Kubernetes: { icon: SiKubernetes, color: "text-[#326CE5]" },
+  "CI/CD (GitHub Actions, GitLab CI)": { icon: InfinityIcon, color: "text-emerald-500" },
+  Git: { icon: SiGit, color: "text-[#F05032]" },
+  Linux: { icon: SiLinux, color: "text-gray-800 dark:text-gray-200" },
+  Vercel: { icon: SiVercel, color: "text-gray-900 dark:text-white" },
+  Cloudflare: { icon: SiCloudflare, color: "text-[#F38020]" },
+  Microservices: { icon: Boxes, color: "text-violet-500" },
+  Solidity: { icon: SiSolidity, color: "text-gray-800 dark:text-gray-200" },
+  "Smart Contracts": { icon: ScrollText, color: "text-amber-500" },
+  "Web3.js": { icon: SiWeb3Dotjs, color: "text-[#F16822]" },
+  Hardhat: { icon: HardHat, color: "text-yellow-600 dark:text-yellow-400" },
+  "AI Agents for Workflow Automation (GitHub, Notion)": { icon: Bot, color: "text-purple-500" },
+  Jira: { icon: SiJira, color: "text-[#0052CC]" },
+  Trello: { icon: SiTrello, color: "text-[#0079BF]" },
   "Google Analytics": { icon: SiGoogleanalytics, color: "text-[#E37400]" },
+  "Google Workspace": { icon: SiGoogle, color: "text-[#4285F4]" },
 };
-
-const FALLBACK = { icon: Code2, color: "text-primary dark:text-primary-dark" };
 
 export function Skills() {
   return (
@@ -116,7 +136,7 @@ export function Skills() {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-400 mx-auto mb-12 rounded-full"></div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {skillCategories.map((category, index) => {
             const meta =
               CATEGORY_META[category.name] ?? {
@@ -147,7 +167,7 @@ export function Skills() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill, skillIndex) => {
-                    const s = SKILL[skill] ?? FALLBACK;
+                    const s = SKILL[skill] ?? { icon: meta.icon, color: meta.color };
                     const SkillIcon = s.icon;
                     return (
                       <motion.span

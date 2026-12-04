@@ -75,9 +75,11 @@ export function Experience() {
                           </span>
                         </div>
 
-                        <p className="mb-4 text-gray-700 dark:text-gray-300">
-                          {exp.description}
-                        </p>
+                        {exp.description && (
+                          <p className="mb-4 text-gray-700 dark:text-gray-300">
+                            {exp.description}
+                          </p>
+                        )}
 
                         <ul className="space-y-2">
                           {exp.achievements.map((achievement, idx) => (

@@ -7,7 +7,8 @@ export interface Experience {
   startDate: string;
   endDate: string;
   duration: string;
-  description: string;
+  /** Optional one-line intro shown above the bullets. */
+  description?: string;
   achievements: string[];
 }
 
@@ -24,32 +25,31 @@ export const experiences: Experience[] = [
     },
     description: "Designing, building and shipping complete products for my own clients, from desktop systems to multi-tenant SaaS and real-time web platforms",
     achievements: [
-      "Built TitanFit, a .NET 10 gym management system: ASP.NET Core API as a Windows service on PostgreSQL, with WPF apps for reception, cafeteria and administration",
-      "Made TitanFit stations offline-first on encrypted SQLite with change-feed sync, and added QR/barcode camera check-in, dual USD/SYP pricing at a daily rate, and HR, attendance and payroll",
-      "Shipped TitanFit as Windows installers through a GitHub Actions pipeline running 900+ automated tests",
-      "Built a multi-tenant platform for online stores where each store gets its own Telegram bot, with staff review in Telegram groups, an admin console and a Telegram mini app (NestJS, Prisma, PostgreSQL, React, Docker)",
-      "Delivered client platforms: a Saudi stays and experiences booking platform (Next.js monorepo + NestJS), a Syrian real-estate marketplace (Next.js website + React admin), and live camel and horse auctions with real-time bidding (NestJS, Socket.IO, Redis)",
-      "Own the full delivery loop: requirements, architecture, CI/CD, Playwright end-to-end tests, deployment and production support",
+      "Built TitanFit, a .NET 10 gym management system: ASP.NET Core API as a Windows service on PostgreSQL, with WPF apps for reception, cafeteria and administration.",
+      "Made TitanFit stations offline-first on encrypted SQLite with change-feed sync, and added QR/barcode camera check-in, dual USD/SYP pricing at a daily rate, and HR, attendance and payroll.",
+      "Shipped TitanFit as Windows installers through a GitHub Actions pipeline running 900+ automated tests.",
+      "Built a multi-tenant platform for online stores where each store gets its own Telegram bot, with staff review in Telegram groups, an admin console and a Telegram mini app (NestJS, Prisma, PostgreSQL, Redis + BullMQ, grammY, React, Docker).",
+      "Delivered client platforms: a Saudi stays and experiences booking platform (Next.js monorepo + NestJS), a Syrian real-estate marketplace (Next.js website + React admin), and live camel and horse auctions with real-time bidding (NestJS, Socket.IO, Redis).",
+      "Own the full delivery loop: requirements, architecture, CI/CD, Playwright end-to-end tests, deployment and production support.",
     ],
   },
   {
     company: "L-One Systems GmbH",
-    position: "Senior Full Stack JS Developer",
-    location: "Remote",
+    position: "Senior Full Stack JavaScript Developer",
+    location: "Germany (Remote)",
     startDate: "April 2026",
     endDate: "Present",
     /** Computed live from the start date so it never goes stale. */
     get duration() {
       return getDuration(this.startDate, this.endDate);
     },
-    description: "Architecting production-grade, multi-tenant applications with Angular (TypeScript) and NestJS, backed by PostgreSQL and Prisma ORM",
     achievements: [
-      "Architect and deliver production-grade, multi-tenant applications using Angular (TypeScript) and NestJS",
-      "Build modular, component-driven frontends and scalable REST API backends backed by PostgreSQL and Prisma ORM",
-      "Design tenant-isolated data models and implement row-level security patterns ensuring strict data separation for thousands of users",
-      "Drive full workflow automation by integrating AI agents — connecting GitHub and Notion to automate PR reviews, changelog generation, and documentation",
-      "Champion modular, testable code throughout the monorepo with a strong focus on reliability, security, and performance",
-      "Actively participate in Agile ceremonies and technical meetings, collaborating effectively across cross-functional teams",
+      "Architect and deliver production-grade multi-tenant SaaS applications: React frontends and NestJS backends with PostgreSQL, Prisma ORM and Redis caching for real-time performance.",
+      "Design tenant-isolated data models and row-level security, keeping data separate for thousands of users.",
+      "Perform business analysis with clients and stakeholders: gather requirements, map business processes and workflows, and turn them into user stories, acceptance criteria and technical specifications.",
+      "Handle systems maintenance for live production applications: monitor and troubleshoot incidents, trace root causes, fix defects, refactor and modernize legacy modules, and apply dependency and security updates.",
+      "Automate the development lifecycle with AI agents connected to GitHub and Notion for pull-request reviews, changelog generation, task management and documentation.",
+      "Champion modular, testable code across the monorepo with a focus on reliability, security and performance, taking features from idea to production faster.",
     ],
   },
   {
@@ -59,14 +59,13 @@ export const experiences: Experience[] = [
     startDate: "April 2024",
     endDate: "April 2026",
     duration: "2 years",
-    description: "Full-stack development with primary focus on backend architecture using Node.js and Go for enterprise applications",
     achievements: [
-      "Full-stack development with primary focus on backend architecture using Node.js and Go for enterprise applications",
-      "Architect and develop scalable microservices for competition management, awards systems, and blockchain platforms",
-      "Design RESTful APIs and backend services for blockchain educational platform serving thousands of users",
-      "Build backend infrastructure for tourism and ride-hailing platforms with real-time processing capabilities",
-      "Develop admin dashboards and frontend interfaces using React and Next.js when needed",
-      "Optimize database performance and implement Redis caching strategies for high-traffic applications",
+      "Delivered full-stack enterprise applications with a focus on backend architecture in Node.js and Go.",
+      "Architected scalable multi-tenant microservices for competition management, awards and blockchain platforms, with isolated data, configuration and customization per tenant.",
+      "Built RESTful APIs and backend services for a blockchain education platform serving thousands of users.",
+      "Engineered backend infrastructure for tourism and ride-hailing platforms with real-time processing.",
+      "Developed admin dashboards and frontend interfaces with React and Next.js.",
+      "Optimized database performance and implemented Redis caching strategies for high-traffic applications.",
     ],
   },
   {
@@ -76,15 +75,14 @@ export const experiences: Experience[] = [
     startDate: "March 2021",
     endDate: "April 2024",
     duration: "3 years 2 months",
-    description: "Led development team and architected full-stack applications",
     achievements: [
-      "Led development team of 5+ engineers, conducting code reviews and sprint planning",
-      "Architected full-stack applications using Node.js, React, and Next.js",
-      "Developed blockchain solutions with Solidity and smart contracts",
-      "Built RESTful APIs and backend services with Express.js and NestJS",
-      "Managed AWS deployments and CI/CD pipelines",
-      "Improved system performance by 40% through optimization",
-      "Collaborated in Agile/Scrum environment with cross-functional teams",
+      "Led a development team of 5+ engineers, running code reviews and sprint planning.",
+      "Improved system performance by 40% through optimization and performance-critical services written in Go.",
+      "Architected full-stack applications with Node.js, Go (Golang), React and Next.js, including Go backend services for high-performance, concurrent processing.",
+      "Architected an event-driven e-commerce platform on microservices with RabbitMQ, MongoDB and Oracle.",
+      "Built the W2 blockchain education platform with Node.js and Go, featuring interactive learning modules and real-time blockchain data integration.",
+      "Developed blockchain solutions with Solidity smart contracts.",
+      "Managed AWS deployments and CI/CD pipelines.",
     ],
   },
   {
@@ -94,12 +92,10 @@ export const experiences: Experience[] = [
     startDate: "August 2018",
     endDate: "March 2021",
     duration: "2 years 8 months",
-    description: "Built full-stack web applications from concept to deployment",
     achievements: [
-      "Built full-stack web applications from concept to deployment",
-      "Designed database schemas and optimized queries",
-      "Developed user interfaces with modern JavaScript frameworks",
-      "Integrated third-party APIs and payment gateways",
+      "Built full-stack features for Abraa.com, a MENA e-commerce marketplace, from concept to deployment with React, Node.js, Express.js and MongoDB.",
+      "Worked on the product catalog, RFQ (request for quotation) system and multi-language support; integrated third-party APIs and payment gateways.",
+      "Designed database schemas and optimized queries.",
     ],
   },
 ];

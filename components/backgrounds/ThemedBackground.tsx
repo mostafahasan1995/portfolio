@@ -42,7 +42,7 @@ export function ThemedBackground() {
       {showSwitcher && (
         <button
           onClick={cycle}
-          aria-label={`Change background theme (current: ${theme.name})`}
+          aria-label={`${theme.name} background, change theme`}
           title={`Background: ${theme.name} — click to change`}
           className="glass fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-gray-700 shadow-lg transition-transform hover:scale-105 dark:text-gray-200"
         >
