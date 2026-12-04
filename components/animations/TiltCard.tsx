@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 interface TiltCardProps {
   children: ReactNode;
@@ -26,7 +26,10 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
     damping: 18,
   });
 
+  const reduceMotion = useReducedMotion();
+
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (reduceMotion) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     x.set((e.clientX - rect.left) / rect.width - 0.5);

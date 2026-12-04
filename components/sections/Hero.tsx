@@ -40,12 +40,12 @@ const container: Variants = {
   show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
 };
 
+// Transform-only entrance: the hero stays fully opaque in the server HTML so
+// the heading and intro paint immediately (good LCP), then glides into place.
 const item: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+  hidden: { y: 16 },
   show: {
-    opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   },
 };
