@@ -1,6 +1,6 @@
 "use client";
 
-import { X, Download, Printer, LoaderCircle } from "lucide-react";
+import { X, Download, Printer } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,6 +10,9 @@ interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+// Official CV, served from /public.
+const RESUME_PDF = "/Mostafa_Ali_Hasan_Resume_2026.pdf";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), iframe, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -21,9 +24,6 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const titleId = useId();
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [frameReady, setFrameReady] = useState(false);
-  const [downloading, setDownloading] = useState(false);
 
   // Portals need document.body, which only exists after mount.
   useEffect(() => setMounted(true), []);
@@ -85,17 +85,11 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     };
   }, [isOpen]);
 
-  // The preview iframe unmounts with the modal; it must load again next time.
-  useEffect(() => {
-    if (!isOpen) setFrameReady(false);
-  }, [isOpen]);
-
   // Escape inside the (same-origin) preview iframe should close the modal too.
   const handleFrameLoad = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
     e.currentTarget.contentWindow?.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") onCloseRef.current();
     });
-    setFrameReady(true);
   };
 
   const generateResumeHTML = () => {
@@ -106,7 +100,6 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mostafa Ali Hasan - CV</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -183,12 +176,6 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             h2 { font-size: 13px; }
             li, p, .skills-line { font-size: 12px; }
         }
-        /* PDF export: same layout at any viewport width, no card chrome */
-        #cv.pdf-export { width: auto; max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
-        #cv.pdf-export h1 { font-size: 26px; }
-        #cv.pdf-export h2 { font-size: 14px; }
-        #cv.pdf-export .subtitle { font-size: 15px; }
-        #cv.pdf-export li, #cv.pdf-export p, #cv.pdf-export .skills-line { font-size: 12.5px; }
         @media print {
             body { background: white; padding: 0; }
             .btn-bar { display: none; }
@@ -311,46 +298,8 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
     </div>
 
-    <script>
-        function downloadPDF() {
-            const el = document.getElementById('cv').cloneNode(true);
-            el.classList.add('pdf-export');
-            const opt = {
-                margin: [12, 12, 12, 12],
-                filename: 'Mostafa_Ali_Hasan_CV.pdf',
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 900, backgroundColor: '#ffffff' },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['css', 'legacy'], avoid: ['h2', 'h3', '.company', '.date', 'li', 'p', '.skills-line', '.project-title', 'hr'] }
-            };
-            return html2pdf().set(opt).from(el).save();
-        }
-    </script>
-
 </body>
 </html>`;
-  };
-
-  // Builds a real A4 PDF with html2pdf, which the preview iframe already loads.
-  // If that library could not load (offline, blocked CDN), fall back to the
-  // print dialog, where "Save as PDF" is available.
-  const handleDownload = async () => {
-    const frameWin = iframeRef.current?.contentWindow as
-      | (Window & { html2pdf?: unknown; downloadPDF?: () => Promise<void> })
-      | null
-      | undefined;
-    if (!frameWin?.html2pdf || !frameWin.downloadPDF) {
-      handlePrint();
-      return;
-    }
-    setDownloading(true);
-    try {
-      await frameWin.downloadPDF();
-    } catch {
-      handlePrint();
-    } finally {
-      setDownloading(false);
-    }
   };
 
   const handlePrint = () => {
@@ -358,9 +307,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     if (printWindow) {
       printWindow.document.write(generateResumeHTML());
       printWindow.document.close();
-      printWindow.onload = () => {
+      const doPrint = () => {
+        printWindow.focus();
         printWindow.print();
       };
+      // With no external scripts the document may already be loaded here.
+      if (printWindow.document.readyState === "complete") doPrint();
+      else printWindow.addEventListener("load", doPrint, { once: true });
     }
   };
 
@@ -395,20 +348,15 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 Resume / CV
               </h2>
               <div className="flex shrink-0 items-center space-x-1.5 sm:space-x-2">
-                <button
-                  onClick={handleDownload}
-                  disabled={!frameReady || downloading}
-                  aria-busy={downloading}
-                  className="inline-flex items-center space-x-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:text-slate-950 dark:hover:bg-blue-300 disabled:cursor-wait disabled:opacity-60 sm:px-4"
-                  aria-label="Download Resume as PDF"
+                <a
+                  href={RESUME_PDF}
+                  download="Mostafa_Ali_Hasan_Resume_2026.pdf"
+                  className="inline-flex items-center space-x-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 dark:bg-primary-dark dark:text-slate-950 dark:hover:bg-blue-300 sm:px-4"
+                  aria-label="Download Resume (PDF)"
                 >
-                  {downloading ? (
-                    <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                  )}
+                  <Download className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Download</span>
-                </button>
+                </a>
                 <button
                   onClick={handlePrint}
                   className="inline-flex items-center space-x-2 rounded-lg bg-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-300 dark:bg-slate-700 dark:text-gray-300 dark:hover:bg-slate-600 sm:px-4"
@@ -431,7 +379,6 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             {/* Content */}
             <div className="flex-1 overflow-hidden bg-[#eef1f5]">
               <iframe
-                ref={iframeRef}
                 srcDoc={generateResumeHTML()}
                 className="h-full w-full border-0"
                 title="Resume Preview"
