@@ -240,7 +240,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </ul>
 
         <div class="row"><h3>Senior Full Stack Engineer &amp; Team Lead</h3><span class="date">Mar 2021 – Apr 2024</span></div>
-        <div class="company"><strong>RAMMAZ Tech</strong> | Istanbul, Turkey (Remote)</div>
+        <div class="company"><strong>Ramaaz Tech</strong> | Istanbul, Turkey (Remote)</div>
         <ul>
             <li>Led a development team of 5+ engineers, running code reviews and sprint planning.</li>
             <li>Improved system performance by 40% through optimization and performance-critical services written in Go.</li>

@@ -69,7 +69,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    company: "RAMMAZ Tech",
+    company: "Ramaaz Tech",
     position: "Senior Full Stack Engineer & Team Lead",
     location: "Istanbul, Turkey (Remote)",
     startDate: "March 2021",
