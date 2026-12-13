@@ -18,31 +18,35 @@ export function Education() {
           <div className="w-20 h-1 bg-primary dark:bg-primary-dark mx-auto mb-12"></div>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.4}>
-          <div className="bg-gray-50 dark:bg-slate-800 rounded-lg shadow-md p-8">
-            <div className="flex items-start space-x-4">
-              <GraduationCap className="h-8 w-8 text-primary dark:text-primary-dark flex-shrink-0 mt-1" />
-              <div className="flex-1">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                  {education.degree}
-                </h3>
-                <h4 className="text-xl text-primary dark:text-primary-dark font-semibold mb-4">
-                  {education.institution}
-                </h4>
-                <div className="flex flex-wrap items-center gap-6 text-gray-600 dark:text-gray-400">
-                  <div className="flex items-center space-x-2">
-                    <MapPin className="h-4 w-4" />
-                    <span>{education.location}</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <Calendar className="h-4 w-4" />
-                    <span>Graduated {education.graduationYear}</span>
+        <div className="space-y-6">
+          {education.map((item, i) => (
+            <ScrollReveal key={item.degree} delay={0.4 + i * 0.1}>
+              <div className="bg-gray-50 dark:bg-slate-800 rounded-lg shadow-md p-8">
+                <div className="flex items-start space-x-4">
+                  <GraduationCap className="h-8 w-8 text-primary dark:text-primary-dark flex-shrink-0 mt-1" />
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                      {item.degree}
+                    </h3>
+                    <h4 className="text-xl text-primary dark:text-primary-dark font-semibold mb-4">
+                      {item.institution}
+                    </h4>
+                    <div className="flex flex-wrap items-center gap-6 text-gray-600 dark:text-gray-400">
+                      <div className="flex items-center space-x-2">
+                        <MapPin className="h-4 w-4" />
+                        <span>{item.location}</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Calendar className="h-4 w-4" />
+                        <span>Graduated {item.graduationYear}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </ScrollReveal>
+            </ScrollReveal>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -262,7 +262,8 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </ul>
 
         <h2>Education</h2>
-        <div class="row"><div><strong>Bachelor's Degree in Informatics Engineering</strong> | Aleppo University, Syria</div><span class="date">2019</span></div>
+        <div class="row"><div><strong>Master's Degree in Informatics Engineering</strong> | Aleppo University, Syria</div><span class="date">2024</span></div>
+        <div class="row" style="margin-top:6px"><div><strong>Bachelor's Degree in Informatics Engineering</strong> | Aleppo University, Syria</div><span class="date">2019</span></div>
 
         <h2>Languages</h2>
         <p>English (Fluent, full professional) | Arabic (Native) | German (A1) | French (A1)</p>
